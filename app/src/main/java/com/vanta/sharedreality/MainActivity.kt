@@ -19,23 +19,30 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.vanta.sharedreality.ar.ARCalibrationScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { VantaEntry() }
+        setContent {
+            var calibrationOpen by remember { mutableStateOf(false) }
+            if (calibrationOpen) {
+                ARCalibrationScreen(onBack = { calibrationOpen = false })
+            } else {
+                VantaEntry(onCalibrate = { calibrationOpen = true })
+            }
+        }
     }
 }
 
 @Composable
-private fun VantaEntry() {
+private fun VantaEntry(onCalibrate: () -> Unit) {
     val background = Brush.verticalGradient(listOf(Color(0xFF080711), Color(0xFF17102B), Color(0xFF080A12)))
     MaterialTheme {
         Surface(modifier = Modifier.fillMaxSize(), color = Color(0xFF080711)) {
@@ -56,6 +63,7 @@ private fun VantaEntry() {
                     )
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    ActionButton("CALIBRATE AR", onCalibrate)
                     ActionButton("CREATE ROOM") { }
                     ActionButton("JOIN ROOM") { }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
