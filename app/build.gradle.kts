@@ -6,27 +6,29 @@ plugins {
 
 android {
     namespace = "com.vanta.sharedreality"
-    compileSdk = 36
+    compileSdk = 37
+
     defaultConfig {
         applicationId = "com.vanta.sharedreality"
-        minSdk = 26
+        minSdk = 24
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+
     buildFeatures { compose = true }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
-    kotlinOptions { jvmTarget = "17" }
+    kotlinOptions { jvmTarget = "21" }
     testOptions { unitTests.isIncludeAndroidResources = true }
 }
 
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2025.11.00"))
-    implementation("androidx.activity:activity-compose:1.12.1")
+    implementation(platform("androidx.compose:compose-bom:2026.09.00"))
+    implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
@@ -34,9 +36,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
     implementation("com.google.code.gson:gson:2.13.2")
-    implementation("com.google.ar:core:1.58.0")
-    implementation("com.google.android.filament:filament-android:1.82.0")
-    implementation("com.google.android.filament:filament-utils-android:1.82.0")
+    implementation("io.github.sceneview:arsceneview:4.81.0")
+
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
     debugImplementation("androidx.compose.ui:ui-tooling")
