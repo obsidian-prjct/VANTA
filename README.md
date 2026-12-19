@@ -2,35 +2,52 @@
 
 **ENTER THE SHARED REALITY.**
 
-VANTA is an offline-first local 1v1 AR arcade game for two ARCore-compatible Android devices sharing one physical reference marker and one local Wi-Fi network.
+VANTA is an offline-first local 1v1 AR arcade game for two ARCore-compatible Android devices sharing one printed reference marker and one local Wi-Fi network.
 
-## Product constraints
+## Current implementation
 
-- No account, cloud backend, analytics, or mandatory internet connection.
-- Local Wi-Fi multiplayer; host-authoritative scoring and match transitions.
-- ARCore Augmented Images using the supplied VANTA reference marker with a declared physical width.
-- Abstract energy targets only. No weapon simulation, human-body targeting, or physical combat.
-- Calibration quality is surfaced to players; alignment is never represented as perfect.
-- Wi-Fi Direct is an extension point only and is not claimed as implemented.
+- Kotlin, Jetpack Compose and Android Gradle Plugin.
+- Host-authoritative match engine and bounded TCP packet protocol.
+- Android NSD service discovery for local Wi-Fi room discovery.
+- ARCore Augmented Images calibration through SceneView / Filament.
+- Deterministic in-app reference-marker generation.
+- Room local match-history persistence and DataStore preferences.
+- GitHub Actions workflow for unit tests, Android lint and debug APK artifact upload.
 
-## Build
+The project is still under development. Create/Join UI integration, synchronized match lifecycle, target rendering, results/history screens and physical-device validation are not complete. See [implementation status](docs/IMPLEMENTATION_STATUS.md).
 
-Open this repository in Android Studio with a JDK 17 installation and Android SDK installed. The project uses Gradle Kotlin DSL.
+## Build requirements
+
+- JDK 21
+- Android SDK Platform 36 and Build Tools 36.0.0
+- Gradle 8.13
+- Android Studio version compatible with AGP 8.13.2
+- Two ARCore-certified phones for physical AR testing
+
+The CI currently uses a pinned Gradle distribution directly. The Gradle wrapper JAR and scripts have not yet been committed, so use the installed Gradle 8.13 distribution until the wrapper is added.
+
+## Build and test
 
 ```bash
-./gradlew testDebugUnitTest
-./gradlew lintDebug
-./gradlew assembleDebug
+gradle testDebugUnitTest
+gradle lintDebug
+gradle assembleDebug
 ```
 
-The debug APK is produced at app/build/outputs/apk/debug/app-debug.apk.
+The debug APK, when a build succeeds, is produced at:
+
+`app/build/outputs/apk/debug/app-debug.apk`
+
+GitHub Actions uploads the APK as the `VANTA-debug` workflow artifact after tests, lint and build all pass.
+
+## Reference marker
+
+VANTA generates the same deterministic reference image on both devices. Print it at exactly **180 mm** wide (18 cm), at 100% scale, without cropping or fit-to-page resizing. See [reference marker instructions](docs/REFERENCE_MARKER.md).
 
 ## Device requirements
 
-Both phones must support Google Play Services for AR (ARCore), have a rear camera, and be connected to the same local Wi-Fi network. Install the same debug APK on both devices. Print the reference marker at its documented physical size; do not resize it independently.
+Both phones must support Google Play Services for AR (ARCore), have a rear camera, and be connected to the same local Wi-Fi network. No account, cloud backend or mandatory internet login is used.
 
-## Verification status
+## Verification policy
 
-This repository was created empty. Features are marked verified only after the corresponding build, automated tests, or physical-device tests have actually passed. A successful CI build does not establish that two-device networking or shared-world AR alignment works on hardware.
-
-See ARCHITECTURE.md and docs/DEVICE_TESTING.md for implementation boundaries and the two-device validation procedure.
+A source commit is not a successful build. CI verification and physical-device verification are tracked separately. Shared AR alignment and two-device multiplayer are not considered verified until both devices have been tested simultaneously in the same physical space.
