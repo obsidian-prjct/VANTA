@@ -43,10 +43,10 @@ object WireProtocol {
         if (packet.type !in setOf("HELLO", "WELCOME", "COLLECT", "STATE", "HEARTBEAT", "PONG", "ERROR")) {
             throw IOException("Unsupported packet type")
         }
-        if (packet.playerName?.length ?: 0 > 32) throw IOException("Player name too long")
-        if (packet.targetId?.length ?: 0 > 64) throw IOException("Target identifier too long")
-        if (packet.eventId?.length ?: 0 > 80) throw IOException("Event identifier too long")
-        if (packet.message?.length ?: 0 > 160) throw IOException("Message too long")
+        if ((packet.playerName?.length ?: 0) > 32) throw IOException("Player name too long")
+        if ((packet.targetId?.length ?: 0) > 64) throw IOException("Target identifier too long")
+        if ((packet.eventId?.length ?: 0) > 80) throw IOException("Event identifier too long")
+        if ((packet.message?.length ?: 0) > 160) throw IOException("Message too long")
         return packet
     }
 
