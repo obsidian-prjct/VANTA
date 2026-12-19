@@ -1,36 +1,23 @@
 # VANTA — Shared Reality
-
 **ENTER THE SHARED REALITY.**
 
-VANTA is an offline-first local 1v1 AR arcade game for two ARCore-compatible Android devices sharing one physical reference marker and one local Wi-Fi network.
+Offline-first local 1v1 AR arcade game for two ARCore-compatible Android devices sharing one physical reference marker and one local Wi-Fi network.
 
-## Product constraints
+## Current implementation status
+This branch adds the Android/Compose project foundation, match rules, bounded TCP codec/transport, NSD discovery, Room history schema, DataStore preferences, ARCore Augmented Images configuration, a live marker-scanning calibration screen, tests and Android CI.
 
-- No account, cloud backend, analytics, or mandatory internet connection.
-- Local Wi-Fi multiplayer; host-authoritative scoring and match transitions.
-- ARCore Augmented Images using the supplied VANTA reference marker with a declared physical width.
-- Abstract energy targets only. No weapon simulation, human-body targeting, or physical combat.
-- Calibration quality is surfaced to players; alignment is never represented as perfect.
-- Wi-Fi Direct is an extension point only and is not claimed as implemented.
+**Not yet acceptance-complete:** complete shared-coordinate exchange, host-authoritative network orchestration, heartbeat/reconnect, live 3D target rendering and interactions, result persistence wiring, complete permission/error recovery, wrapper JAR, and physical two-device validation. The UI flow is not proof of completed multiplayer. UDP and Wi-Fi Direct are not implemented.
 
 ## Build
-
-Open this repository in Android Studio with a JDK 17 installation and Android SDK installed. The project uses Gradle Kotlin DSL.
+Requirements: Android Studio, JDK 21, Android SDK 37, Gradle 9.5.1, AGP 9.4.1, Kotlin 2.3.20.
 
 ```bash
-./gradlew testDebugUnitTest
-./gradlew lintDebug
-./gradlew assembleDebug
+gradle testDebugUnitTest
+gradle lintDebug
+gradle assembleDebug
 ```
+APK: `app/build/outputs/apk/debug/app-debug.apk`.
 
-The debug APK is produced at app/build/outputs/apk/debug/app-debug.apk.
+SceneView 4.81.0 provides the Filament/ARCore integration. Its documented consumer floor is compileSdk 37, AGP 9.4.1, Kotlin 2.3.20 and JDK 21; it supplies Filament 1.77.3 and ARCore 1.57.0 transitively.
 
-## Device requirements
-
-Both phones must support Google Play Services for AR (ARCore), have a rear camera, and be connected to the same local Wi-Fi network. Install the same debug APK on both devices. Print the reference marker at its documented physical size; do not resize it independently.
-
-## Verification status
-
-This repository was created empty. Features are marked verified only after the corresponding build, automated tests, or physical-device tests have actually passed. A successful CI build does not establish that two-device networking or shared-world AR alignment works on hardware.
-
-See ARCHITECTURE.md and docs/DEVICE_TESTING.md for implementation boundaries and the two-device validation procedure.
+See [Architecture](ARCHITECTURE.md), [marker instructions](docs/REFERENCE_MARKER.md), and [device testing](docs/DEVICE_TESTING.md). CI success verifies only compilation/tests; no physical-device test is claimed.
